@@ -1,0 +1,91 @@
+{
+  "wizard": {
+    "stepOf": "Step {{current}} of {{total}}",
+    "profileCompleteness": "Profile {{percent}}% complete",
+    "saveAndContinue": "Save & Continue",
+    "completeLater": "Complete Later",
+    "welcomeTitle": "Let's create your profile",
+    "welcomeSubtitle": "Help us find your perfect match."
+  },
+  "steps": {
+    "basicInfo": {
+      "title": "Basic Information", "subtitle": "Tell us about yourself",
+      "firstName": "First Name", "lastName": "Last Name",
+      "dob": "Date of Birth", "dobPlaceholder": "DD / MM / YYYY",
+      "gender": "Gender", "aboutMe": "About Me",
+      "aboutMePlaceholder": "Write a short description about yourself…",
+      "height": "Height", "heightUnit": "cm",
+      "maritalStatus": "Marital Status",
+      "maritalOptions": {
+        "neverMarried": "Never Married", "divorced": "Divorced",
+        "widowed": "Widowed", "awaitingDivorce": "Awaiting Divorce"
+      }
+    },
+    "religionCaste": {
+      "title": "Religion & Community", "subtitle": "Help us find compatible matches",
+      "religion": "Religion", "caste": "Caste", "subCaste": "Sub-Caste (optional)",
+      "motherTongue": "Mother Tongue", "gothra": "Gothra (optional)",
+      "manglik": "Manglik Status",
+      "manglikOptions": { "yes": "Yes", "no": "No", "partial": "Partial Manglik", "doNotKnow": "Don't Know" }
+    },
+    "educationProfession": {
+      "title": "Education & Profession", "subtitle": "Share your achievements",
+      "highestQualification": "Highest Qualification",
+      "collegeName": "College / University (optional)",
+      "employed": "Employment Status",
+      "employedOptions": { "employed": "Employed", "selfEmployed": "Self Employed / Business", "notWorking": "Not Working" },
+      "occupation": "Occupation", "companyName": "Company (optional)",
+      "annualIncome": "Annual Income", "workLocation": "Work Location"
+    },
+    "familyBackground": {
+      "title": "Family Background", "subtitle": "Tell us about your family",
+      "fatherStatus": "Father's Occupation", "motherStatus": "Mother's Occupation",
+      "siblings": "Number of Siblings",
+      "familyType": "Family Type",
+      "familyTypeOptions": { "nuclear": "Nuclear", "joint": "Joint" },
+      "familyValues": "Family Values",
+      "familyValuesOptions": { "traditional": "Traditional", "moderate": "Moderate", "liberal": "Liberal" }
+    },
+    "lifestyle": {
+      "title": "Lifestyle", "subtitle": "Let your personality shine",
+      "diet": "Diet",
+      "dietOptions": { "vegetarian": "Vegetarian", "nonVegetarian": "Non-Vegetarian", "eggetarian": "Eggetarian", "vegan": "Vegan", "jain": "Jain" },
+      "smoking": "Smoking", "drinking": "Drinking",
+      "habitOptions": { "no": "No", "occasionally": "Occasionally", "yes": "Yes" },
+      "hobbies": "Hobbies & Interests", "hobbiesPlaceholder": "e.g. Reading, Cooking, Travel",
+      "languagesKnown": "Languages Known"
+    },
+    "partnerPreferences": {
+      "title": "Partner Preferences", "subtitle": "Describe your ideal partner",
+      "ageRange": "Age Range", "heightRange": "Height Range",
+      "religions": "Religion", "castes": "Caste",
+      "education": "Education", "profession": "Profession",
+      "income": "Minimum Income", "maritalStatus": "Marital Status",
+      "diet": "Diet Preference", "locationPreference": "Preferred Location",
+      "openToAllReligions": "Open to all religions",
+      "openToAllCastes": "Open to all castes"
+    },
+    "photoUpload": {
+      "title": "Add Your Photos", "subtitle": "Profiles with photos get 10x more responses",
+      "addPhoto": "Add Photo", "changePhoto": "Change", "removePhoto": "Remove",
+      "makeProfilePhoto": "Make Profile Photo", "profilePhotoLabel": "Profile Photo",
+      "photoCount_one": "{{count}} photo added", "photoCount_other": "{{count}} photos added",
+      "minPhotos": "Add at least 1 photo", "maxPhotos": "You can add up to 10 photos",
+      "uploadError": "Failed to upload photo. Please try again.",
+      "cropPhoto": "Crop & Adjust"
+    },
+    "locationHoroscope": {
+      "title": "Location & Horoscope", "subtitle": "Final step!",
+      "city": "City", "state": "State", "country": "Country", "pincode": "Pincode (optional)",
+      "detectLocation": "Detect My Location",
+      "horoscopeTitle": "Horoscope Details (optional)",
+      "birthTime": "Time of Birth", "birthPlace": "Place of Birth",
+      "rashi": "Rashi (Moon Sign)", "nakshatra": "Nakshatra (Birth Star)", "gotra": "Gotra"
+    }
+  },
+  "completion": {
+    "title": "Profile Created!",
+    "subtitle": "Your profile is live. Start discovering matches.",
+    "exploreMatches": "Explore Matches"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "api": {
+    "NETWORK_ERROR": "No internet connection. Please check your network and try again.",
+    "TIMEOUT": "The request took too long. Please try again.",
+    "SERVER_ERROR": "Something went wrong on our end. Please try again later.",
+    "UNAUTHORIZED": "Your session has expired. Please log in again.",
+    "FORBIDDEN": "You don't have permission to do this.",
+    "NOT_FOUND": "The requested resource was not found.",
+    "TOO_MANY_REQUESTS": "You're doing that too fast. Please wait a moment.",
+    "INVALID_OTP": "Incorrect OTP. Please try again.",
+    "OTP_EXPIRED": "This OTP has expired. Please request a new one.",
+    "ACCOUNT_SUSPENDED": "Your account has been suspended. Contact support.",
+    "INTEREST_LIMIT_REACHED": "You've reached your free interest limit. Upgrade to Premium.",
+    "PREMIUM_REQUIRED": "This feature requires a Premium subscription.",
+    "PAYMENT_FAILED": "Payment could not be processed. Please try again.",
+    "UPLOAD_FAILED": "Failed to upload. Please try again.",
+    "FILE_TOO_LARGE": "File is too large. Maximum size is {{size}}MB.",
+    "FORCE_UPDATE_REQUIRED": "Please update the app to continue.",
+    "MAINTENANCE_MODE": "We're under maintenance. We'll be back shortly.",
+    "UNKNOWN": "An unexpected error occurred. Please try again."
+  },
+  "update": {
+    "forceUpdateTitle": "Update Required",
+    "forceUpdateMessage": "A new version of the app is required. Please update to continue.",
+    "forceUpdateButton": "Update Now",
+    "optionalUpdateTitle": "Update Available",
+    "optionalUpdateMessage": "A new version is available with improvements.",
+    "optionalUpdateButton": "Update", "laterButton": "Later"
+  },
+  "maintenance": {
+    "title": "Under Maintenance",
+    "message": "We're making improvements to the app. Please check back shortly.",
+    "checkStatus": "Check Status"
+  }
+}

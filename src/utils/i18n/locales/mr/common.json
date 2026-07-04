@@ -1,0 +1,76 @@
+{
+  "buttons": {
+    "save": "जतन करा", "cancel": "रद्द करा", "confirm": "पुष्टी करा",
+    "back": "मागे", "next": "पुढे", "skip": "वगळा",
+    "retry": "पुन्हा प्रयत्न करा", "done": "झाले", "continue": "सुरू ठेवा",
+    "submit": "सादर करा", "edit": "संपादित करा", "delete": "हटवा",
+    "share": "शेअर करा", "report": "तक्रार करा", "block": "ब्लॉक करा",
+    "unblock": "अनब्लॉक करा", "close": "बंद करा", "apply": "लागू करा",
+    "reset": "रीसेट करा", "clearAll": "सर्व साफ करा", "seeAll": "सर्व पहा",
+    "loadMore": "अधिक लोड करा", "tryAgain": "पुन्हा प्रयत्न करा", "getStarted": "सुरुवात करा",
+    "learnMore": "अधिक जाणून घ्या", "notNow": "आत्ता नाही", "ok": "ठीक आहे",
+    "yes": "होय", "no": "नाही"
+  },
+  "errors": {
+    "generic": "काहीतरी चुकले. कृपया पुन्हा प्रयत्न करा.",
+    "network": "इंटरनेट कनेक्शन नाही. कृपया आपले नेटवर्क तपासा.",
+    "timeout": "विनंती वेळ संपला. कृपया पुन्हा प्रयत्न करा.",
+    "serverError": "सर्व्हर त्रुटी. कृपया नंतर पुन्हा प्रयत्न करा.",
+    "unauthorized": "सत्र संपले. कृपया पुन्हा लॉगिन करा.",
+    "forbidden": "आपल्याला या कृतीची परवानगी नाही.",
+    "notFound": "सामग्री सापडली नाही.",
+    "tooManyRequests": "खूप जास्त विनंत्या. कृपया थोडा वेळ थांबा.",
+    "offlineTitle": "आपण ऑफलाइन आहात",
+    "offlineMessage": "सुरू ठेवण्यासाठी इंटरनेटशी कनेक्ट व्हा.",
+    "backOnline": "आपण पुन्हा ऑनलाइन आहात!",
+    "crashTitle": "काहीतरी चुकले", "crashMessage": "आम्हाला सूचित केले आहे.",
+    "reportIssue": "समस्या नोंदवा"
+  },
+  "loading": {
+    "generic": "लोड होत आहे...", "profiles": "प्रोफाइल लोड होत आहेत...",
+    "messages": "संदेश लोड होत आहेत...", "sending": "पाठवत आहे...",
+    "saving": "जतन होत आहे...", "uploading": "अपलोड होत आहे...", "processing": "प्रक्रिया होत आहे..."
+  },
+  "empty": {
+    "generic": "येथे अजून काही नाही.", "noResults": "कोणतेही परिणाम सापडले नाहीत.",
+    "noProfiles": "आपल्या फिल्टरशी जुळणाऱ्या कोणत्याही प्रोफाइल नाहीत.",
+    "noMessages": "अजून कोणतेही संदेश नाहीत.", "noNotifications": "कोणत्याही सूचना नाहीत.",
+    "noInterests": "अजून कोणतीही आवड नाही.", "noMatches": "अजून कोणतेही जुळणे नाही.",
+    "noPhotos": "अजून कोणतेही फोटो जोडलेले नाहीत."
+  },
+  "validation": {
+    "required": "हे फील्ड आवश्यक आहे.",
+    "invalidEmail": "कृपया वैध ईमेल पत्ता प्रविष्ट करा.",
+    "invalidPhone": "कृपया वैध 10 अंकी फोन नंबर प्रविष्ट करा.",
+    "minLength": "किमान {{count}} अक्षरे असणे आवश्यक आहे.",
+    "maxLength": "जास्तीत जास्त {{count}} अक्षरे असणे आवश्यक आहे.",
+    "minAge": "आपले वय किमान {{age}} वर्षे असणे आवश्यक आहे.",
+    "maxAge": "जास्तीत जास्त वय {{age}} वर्षे आहे.",
+    "invalidDate": "कृपया वैध तारीख प्रविष्ट करा.",
+    "futureDateNotAllowed": "तारीख भविष्यात असू शकत नाही.",
+    "invalidOtp": "अवैध OTP. कृपया योग्य 6 अंकी कोड प्रविष्ट करा.",
+    "fileTooLarge": "फाइलचा आकार {{size}}MB पेक्षा कमी असणे आवश्यक आहे.",
+    "selectAtLeastOne": "कृपया किमान एक पर्याय निवडा."
+  },
+  "date": {
+    "today": "आज", "yesterday": "काल", "justNow": "आत्ता",
+    "minutesAgo_one": "{{count}} मिनिटापूर्वी", "minutesAgo_other": "{{count}} मिनिटांपूर्वी",
+    "hoursAgo_one": "{{count}} तासापूर्वी", "hoursAgo_other": "{{count}} तासांपूर्वी",
+    "daysAgo_one": "{{count}} दिवसापूर्वी", "daysAgo_other": "{{count}} दिवसांपूर्वी",
+    "weeksAgo_one": "{{count}} आठवड्यापूर्वी", "weeksAgo_other": "{{count}} आठवड्यांपूर्वी"
+  },
+  "labels": {
+    "age": "वय", "height": "उंची", "religion": "धर्म", "caste": "जात",
+    "education": "शिक्षण", "profession": "व्यवसाय", "income": "उत्पन्न",
+    "location": "स्थान", "motherTongue": "मातृभाषा", "maritalStatus": "वैवाहिक स्थिती",
+    "gender": "लिंग", "male": "पुरुष", "female": "स्त्री", "other": "इतर",
+    "cm": "सेमी", "years": "वर्षे", "perAnnum": "प्रतिवर्ष",
+    "optional": "पर्यायी", "verified": "सत्यापित", "premium": "प्रीमियम",
+    "new": "नवीन", "online": "ऑनलाइन", "offline": "ऑफलाइन"
+  },
+  "photos": { "count_one": "{{count}} फोटो", "count_other": "{{count}} फोटो" },
+  "profiles": {
+    "viewedToday_one": "आज {{count}} प्रोफाइल पाहिली",
+    "viewedToday_other": "आज {{count}} प्रोफाइल पाहिल्या"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "tabs": { "received": "Received", "sent": "Sent", "shortlisted": "Shortlisted" },
+  "received": {
+    "title": "Received Interests", "empty": "No interests received yet",
+    "emptySubtitle": "Complete your profile to attract more interests",
+    "count_one": "{{count}} interest received", "count_other": "{{count}} interests received",
+    "pending_one": "{{count}} pending", "pending_other": "{{count}} pending"
+  },
+  "sent": {
+    "title": "Sent Interests", "empty": "You haven't sent any interests yet",
+    "emptySubtitle": "Explore profiles and send interests",
+    "count_one": "{{count}} interest sent", "count_other": "{{count}} interests sent"
+  },
+  "status": {
+    "pending": "Pending", "accepted": "Accepted", "declined": "Declined",
+    "blocked": "Blocked", "expired": "Expired",
+    "sentOn": "Sent {{date}}", "receivedOn": "Received {{date}}",
+    "acceptedOn": "Accepted {{date}}", "declinedOn": "Declined {{date}}"
+  },
+  "actions": {
+    "accept": "Accept", "decline": "Decline", "viewProfile": "View Profile", "message": "Message",
+    "acceptSuccess": "Interest accepted! Start chatting.",
+    "declineSuccess": "Interest declined.",
+    "sendSuccess": "Interest sent to {{name}}!",
+    "sendError": "Failed to send interest. Please try again.",
+    "maxFreeInterests": "You've reached your free interest limit. Upgrade to Premium.",
+    "limitReached_one": "{{count}} free interest remaining",
+    "limitReached_other": "{{count}} free interests remaining"
+  },
+  "shortlisted": {
+    "title": "Shortlisted Profiles", "empty": "No shortlisted profiles",
+    "emptySubtitle": "Shortlist profiles you like to revisit later",
+    "count_one": "{{count}} shortlisted", "count_other": "{{count}} shortlisted"
+  }
+}

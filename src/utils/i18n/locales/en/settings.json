@@ -1,0 +1,66 @@
+{
+  "screen": {
+    "title": "Settings", "profile": "My Profile", "account": "Account",
+    "privacy": "Privacy", "notifications": "Notifications", "subscription": "Subscription",
+    "appearance": "Appearance", "language": "Language", "helpSupport": "Help & Support",
+    "about": "About", "logout": "Log Out", "deleteAccount": "Delete Account"
+  },
+  "account": {
+    "changePhone": "Change Phone Number", "changeEmail": "Change Email",
+    "linkedAccounts": "Linked Accounts", "deactivateAccount": "Deactivate Account",
+    "deleteAccount": "Delete Account", "logoutAllDevices": "Log Out from All Devices"
+  },
+  "privacy": {
+    "title": "Privacy Settings",
+    "subtitle": "Control who sees your profile and how the app protects your data.",
+    "profileVisibility": "Profile Visibility",
+    "visibilityOptions": { "everyone": "Everyone", "membersOnly": "Members Only", "matchesOnly": "Matches Only", "hidden": "Hidden" },
+    "showLastActive": "Show Last Active", "showOnlineStatus": "Show Online Status",
+    "showProfileViews": "Show Profile Views", "photoPrivacy": "Photo Privacy",
+    "blockList": "Blocked Users", "blockListEmpty": "You haven't blocked anyone",
+    "dataDownload": "Download My Data", "dataDownloadNote": "We'll email you a copy within 72 hours.",
+    "biometricLock": "App Lock with Biometrics",
+    "biometricLockHint": "Require {{biometry}} when returning to the app.",
+    "biometricEnableReason": "Confirm your identity to enable app lock",
+    "biometricEnabled": "App lock enabled",
+    "biometricDisabled": "App lock disabled",
+    "biometricUnavailable": "Biometrics are not available on this device",
+    "biometricChecking": "Checking biometric availability…",
+    "biometryFaceId": "Face ID",
+    "biometryTouchId": "Touch ID",
+    "biometryGeneric": "fingerprint or face unlock",
+    "biometryNone": "biometrics"
+  },
+  "appearance": {
+    "title": "Appearance", "darkMode": "Dark Mode",
+    "systemDefault": "System Default", "light": "Light", "dark": "Dark",
+    "clearImageCache": "Clear Image Cache", "cacheSize": "Cache Size: {{size}}"
+  },
+  "language": {
+    "title": "Language", "subtitle": "Choose your preferred language",
+    "currentLanguage": "Current: {{language}}",
+    "changed": "Language changed to {{language}}",
+    "en": "English", "hi": "Hindi", "mr": "Marathi",
+    "enNative": "English", "hiNative": "हिंदी", "mrNative": "मराठी"
+  },
+  "helpSupport": {
+    "title": "Help & Support", "faq": "FAQs", "contactUs": "Contact Us",
+    "reportBug": "Report a Bug", "rateApp": "Rate the App",
+    "shareApp": "Share with Friends", "privacyPolicy": "Privacy Policy",
+    "termsOfService": "Terms of Service", "safetyTips": "Safety Tips"
+  },
+  "logout": {
+    "confirmTitle": "Log Out?",
+    "confirmMessage": "Are you sure you want to log out?",
+    "confirm": "Log Out", "cancel": "Cancel"
+  },
+  "deleteAccount": {
+    "title": "Delete Account",
+    "warning": "This action is permanent and cannot be undone.",
+    "typeToConfirm": "Type DELETE to confirm",
+    "confirmPlaceholder": "DELETE",
+    "deleteButton": "Delete My Account",
+    "successTitle": "Account Deleted",
+    "successMessage": "Your account has been permanently deleted."
+  }
+}

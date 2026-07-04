@@ -1,0 +1,2 @@
+# Fastlane plugins — installed via `bundle exec fastlane install_plugins`
+gem 'fastlane-plugin-firebase_app_distribution'

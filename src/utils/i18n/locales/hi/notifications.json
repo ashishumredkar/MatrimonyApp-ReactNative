@@ -1,0 +1,34 @@
+{
+  "center": {
+    "title": "Notifications", "empty": "No notifications yet",
+    "emptySubtitle": "We'll notify you when someone sends you an interest or message",
+    "markAllRead": "Mark all as read", "clearAll": "Clear All",
+    "unread_one": "{{count}} unread notification", "unread_other": "{{count}} unread notifications",
+    "today": "Today", "earlier": "Earlier"
+  },
+  "types": {
+    "newInterest": "{{name}} sent you an interest",
+    "interestAccepted": "{{name}} accepted your interest! 🎉",
+    "interestDeclined": "{{name}} declined your interest",
+    "newMatch": "You matched with {{name}}! 🎉",
+    "newMessage": "{{name}}: {{preview}}",
+    "profileView": "{{name}} viewed your profile",
+    "subscriptionExpiring": "Your {{plan}} plan expires in {{days}} days",
+    "subscriptionExpired": "Your {{plan}} plan has expired",
+    "verificationApproved": "Your profile has been verified ✅",
+    "verificationRejected": "Verification failed. Please re-upload your ID."
+  },
+  "push": {
+    "newInterestTitle": "New Interest Received", "newInterestBody": "{{name}} is interested in you",
+    "newMatchTitle": "It's a Match! 🎉", "newMatchBody": "You and {{name}} liked each other",
+    "newMessageTitle": "New Message", "newMessageBody": "{{name}}: {{preview}}",
+    "profileViewTitle": "Profile Viewed", "profileViewBody": "Someone viewed your profile"
+  },
+  "preferences": {
+    "title": "Notification Preferences",
+    "interests": "Interests & Matches", "messages": "Messages",
+    "profileViews": "Profile Views", "suggestions": "Profile Suggestions",
+    "systemAlerts": "System Alerts", "pushNotifications": "Push Notifications",
+    "doNotDisturb": "Do Not Disturb", "doNotDisturbTime": "From {{start}} to {{end}}"
+  }
+}

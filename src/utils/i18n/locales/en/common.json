@@ -1,0 +1,78 @@
+{
+  "buttons": {
+    "save": "Save", "cancel": "Cancel", "confirm": "Confirm",
+    "back": "Back", "next": "Next", "skip": "Skip",
+    "retry": "Retry", "done": "Done", "continue": "Continue",
+    "submit": "Submit", "edit": "Edit", "delete": "Delete",
+    "share": "Share", "report": "Report", "block": "Block",
+    "unblock": "Unblock", "close": "Close", "apply": "Apply",
+    "reset": "Reset", "clearAll": "Clear All", "seeAll": "See All",
+    "loadMore": "Load More", "tryAgain": "Try Again", "getStarted": "Get Started",
+    "learnMore": "Learn More", "notNow": "Not Now", "ok": "OK",
+    "yes": "Yes", "no": "No"
+  },
+  "errors": {
+    "generic": "Something went wrong. Please try again.",
+    "network": "No internet connection. Please check your network.",
+    "timeout": "Request timed out. Please try again.",
+    "serverError": "Server error. Please try again later.",
+    "unauthorized": "Session expired. Please log in again.",
+    "forbidden": "You don't have permission for this action.",
+    "notFound": "Content not found.",
+    "tooManyRequests": "Too many requests. Please wait before trying again.",
+    "offlineTitle": "You're offline",
+    "offlineMessage": "Connect to the internet to continue.",
+    "backOnline": "You're back online!",
+    "crashTitle": "Oops, something broke",
+    "crashMessage": "We've been notified and are working on a fix.",
+    "reportIssue": "Report Issue"
+  },
+  "loading": {
+    "generic": "Loading...", "profiles": "Loading profiles...",
+    "messages": "Loading messages...", "sending": "Sending...",
+    "saving": "Saving...", "uploading": "Uploading...", "processing": "Processing..."
+  },
+  "empty": {
+    "generic": "Nothing here yet.", "noResults": "No results found.",
+    "noProfiles": "No profiles match your filters.",
+    "noMessages": "No messages yet.", "noNotifications": "No notifications.",
+    "noInterests": "No interests yet.", "noMatches": "No matches yet.",
+    "noPhotos": "No photos added yet."
+  },
+  "validation": {
+    "required": "This field is required.",
+    "invalidEmail": "Please enter a valid email address.",
+    "invalidPhone": "Please enter a valid 10-digit phone number.",
+    "minLength": "Must be at least {{count}} characters.",
+    "maxLength": "Must be at most {{count}} characters.",
+    "minAge": "You must be at least {{age}} years old.",
+    "maxAge": "Maximum age is {{age}} years.",
+    "invalidDate": "Please enter a valid date.",
+    "futureDateNotAllowed": "Date cannot be in the future.",
+    "invalidOtp": "Invalid OTP. Please enter the correct 6-digit code.",
+    "fileTooLarge": "File size must be under {{size}}MB.",
+    "selectAtLeastOne": "Please select at least one option."
+  },
+  "date": {
+    "today": "Today", "yesterday": "Yesterday", "justNow": "Just now",
+    "minutesAgo_one": "{{count}} minute ago", "minutesAgo_other": "{{count}} minutes ago",
+    "hoursAgo_one": "{{count}} hour ago", "hoursAgo_other": "{{count}} hours ago",
+    "daysAgo_one": "{{count}} day ago", "daysAgo_other": "{{count}} days ago",
+    "weeksAgo_one": "{{count}} week ago", "weeksAgo_other": "{{count}} weeks ago"
+  },
+  "labels": {
+    "age": "Age", "height": "Height", "religion": "Religion", "caste": "Caste",
+    "education": "Education", "profession": "Profession", "income": "Income",
+    "location": "Location", "motherTongue": "Mother Tongue",
+    "maritalStatus": "Marital Status", "gender": "Gender",
+    "male": "Male", "female": "Female", "other": "Other",
+    "cm": "cm", "years": "years", "perAnnum": "per annum",
+    "optional": "Optional", "verified": "Verified", "premium": "Premium",
+    "new": "New", "online": "Online", "offline": "Offline"
+  },
+  "photos": { "count_one": "{{count}} photo", "count_other": "{{count}} photos" },
+  "profiles": {
+    "viewedToday_one": "{{count}} profile viewed today",
+    "viewedToday_other": "{{count}} profiles viewed today"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "plans": {
+    "free": "Free", "gold": "Gold", "platinum": "Platinum", "diamond": "Diamond",
+    "currentPlan": "Current Plan", "upgradeTo": "Upgrade to {{plan}}",
+    "mostPopular": "Most Popular", "bestValue": "Best Value",
+    "validFor": "Valid for {{days}} days", "perMonth": "/month", "perYear": "/year"
+  },
+  "features": {
+    "unlimitedInterests": "Unlimited Interests",
+    "freeInterests": "{{count}} Interests/month",
+    "viewContact": "View Contact Details",
+    "directMessage": "Message Anyone",
+    "whoViewedMe": "Who Viewed My Profile",
+    "advancedFilters": "Advanced Filters",
+    "profileBoost": "Profile Boost",
+    "noAds": "Ad-Free Experience",
+    "prioritySupport": "Priority Support",
+    "verifiedBadge": "Verified Badge",
+    "compatibilityScore": "Compatibility Score",
+    "superLike": "Super Likes",
+    "superLikeCount": "{{count}} Super Likes/day"
+  },
+  "paywall": {
+    "title": "Upgrade Your Plan", "subtitle": "Get more matches and features",
+    "chooseYourPlan": "Choose Your Plan",
+    "subscribeNow": "Subscribe Now",
+    "freeTrial": "{{days}}-day free trial",
+    "noCommitment": "Cancel anytime",
+    "securePayment": "Secure Payment via Razorpay",
+    "taxNote": "Prices inclusive of all taxes"
+  },
+  "payment": {
+    "title": "Complete Payment", "summary": "Order Summary",
+    "plan": "Plan", "duration": "Duration", "amount": "Amount", "total": "Total",
+    "processing": "Processing payment…",
+    "success": "Payment Successful! 🎉",
+    "successMessage": "Your {{plan}} plan is now active.",
+    "failed": "Payment Failed",
+    "failedMessage": "Your payment could not be processed. Please try again.",
+    "cancelled": "Payment Cancelled", "restore": "Restore Purchase"
+  },
+  "status": {
+    "active": "Active", "expired": "Expired",
+    "expiring": "Expiring in {{days}} days", "cancelled": "Cancelled",
+    "autoRenew": "Auto-renews on {{date}}", "expiresOn": "Expires on {{date}}",
+    "cancelSubscription": "Cancel Subscription",
+    "cancelConfirm": "Are you sure you want to cancel? You'll lose access to premium features.",
+    "managePlan": "Manage Plan"
+  }
+}

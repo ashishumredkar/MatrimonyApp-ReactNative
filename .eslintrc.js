@@ -1,0 +1,85 @@
+module.exports = {
+  root: true,
+  parser: '@typescript-eslint/parser',
+  parserOptions: {
+    project: './tsconfig.json',
+    ecmaFeatures: { jsx: true },
+    ecmaVersion: 2022,
+    sourceType: 'module',
+  },
+  plugins: ['@typescript-eslint', 'react', 'react-hooks', 'react-native', 'import', 'i18next'],
+  extends: [
+    'eslint:recommended',
+    'plugin:@typescript-eslint/strict-type-checked',
+    'plugin:@typescript-eslint/stylistic-type-checked',
+    'plugin:react/recommended',
+    'plugin:react/jsx-runtime',
+    'plugin:react-hooks/recommended',
+    'plugin:react-native/all',
+    'prettier',
+  ],
+  settings: {
+    react: { version: 'detect' },
+    'import/resolver': { typescript: { project: './tsconfig.json' } },
+  },
+  rules: {
+    '@typescript-eslint/no-explicit-any': 'error',
+    '@typescript-eslint/explicit-function-return-type': 'error',
+    '@typescript-eslint/explicit-module-boundary-types': 'error',
+    '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_' }],
+    '@typescript-eslint/consistent-type-imports': ['error', { prefer: 'type-imports' }],
+    '@typescript-eslint/no-non-null-assertion': 'error',
+    '@typescript-eslint/strict-boolean-expressions': 'error',
+    // Enforce i18next keys — no raw string literals in JSX
+    'i18next/no-literal-string': [
+      'error',
+      {
+        markupOnly: true,
+        ignoreComponent: ['Icon', 'Ionicons', 'MaterialIcons', 'LanguageLabel'],
+        ignoreAttribute: [
+          'testID', 'pointerEvents', 'style', 'className', 'source', 'resizeMode',
+          'keyboardType', 'returnKeyType', 'autoComplete', 'textContentType', 'autoCapitalize',
+        ],
+      },
+    ],
+    'react/prop-types': 'off',
+    'react-hooks/rules-of-hooks': 'error',
+    'react-hooks/exhaustive-deps': 'warn',
+    'import/order': [
+      'error',
+      {
+        groups: ['builtin', 'external', 'internal', 'parent', 'sibling', 'index'],
+        pathGroups: [
+          { pattern: 'react', group: 'external', position: 'before' },
+          { pattern: 'react-native', group: 'external', position: 'before' },
+          { pattern: '@api/**', group: 'internal' },
+          { pattern: '@components/**', group: 'internal' },
+          { pattern: '@constants/**', group: 'internal' },
+          { pattern: '@hooks/**', group: 'internal' },
+          { pattern: '@navigation/**', group: 'internal' },
+          { pattern: '@screens/**', group: 'internal' },
+          { pattern: '@store/**', group: 'internal' },
+          { pattern: '@theme/**', group: 'internal' },
+          { pattern: '@utils/**', group: 'internal' },
+        ],
+        'newlines-between': 'always',
+        alphabetize: { order: 'asc' },
+      },
+    ],
+    'import/no-cycle': 'error',
+    'react-native/no-inline-styles': 'warn',
+    'react-native/no-color-literals': 'warn',
+    'react-native/no-raw-text': ['error', { skip: ['LanguageLabel'] }],
+  },
+  overrides: [
+    {
+      files: ['**/*.test.ts', '**/*.test.tsx'],
+      rules: { 'i18next/no-literal-string': 'off', '@typescript-eslint/no-unsafe-assignment': 'off' },
+    },
+    {
+      files: ['scripts/**/*.js'],
+      env: { node: true },
+      rules: { '@typescript-eslint/no-var-requires': 'off', '@typescript-eslint/explicit-function-return-type': 'off' },
+    },
+  ],
+};

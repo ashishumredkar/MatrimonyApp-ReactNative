@@ -1,0 +1,19 @@
+{
+  "screen": {
+    "title": "Matches", "subtitle": "Your mutual matches",
+    "empty": "No matches yet",
+    "emptySubtitle": "Send interests and when they like you back, it's a match!",
+    "count_one": "{{count}} match", "count_other": "{{count}} matches",
+    "newMatch_one": "{{count}} new match", "newMatch_other": "{{count}} new matches"
+  },
+  "celebration": {
+    "title": "It's a Match! 🎉", "subtitle": "You and {{name}} liked each other",
+    "sendMessage": "Send a Message", "keepSwiping": "Keep Swiping"
+  },
+  "card": {
+    "matchedOn": "Matched {{date}}", "startConversation": "Say Hello 👋",
+    "continueConversation": "Continue Chat",
+    "unreadCount_one": "{{count}} new message", "unreadCount_other": "{{count}} new messages"
+  },
+  "filter": { "all": "All", "unread": "Unread", "recent": "Recent", "oldest": "Oldest" }
+}

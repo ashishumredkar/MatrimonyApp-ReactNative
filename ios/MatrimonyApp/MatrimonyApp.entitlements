@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  MatrimonyApp.entitlements
+  ─────────────────────────
+  Declares the capabilities this app process is permitted to use.
+  Apple enforces these at code-signing time; any capability listed here but
+  not provisioned in the Developer Portal causes a build/install failure.
+
+  IMPORTANT: Add this file to CODE_SIGN_ENTITLEMENTS in project.pbxproj for
+  both Debug and Release build configurations.
+
+  Principle of least privilege: only enable what is actually used. Review and
+  remove any entry that is no longer needed.
+-->
+<plist version="1.0">
+<dict>
+
+  <!-- ─── Keychain sharing ──────────────────────────────────────────────────── -->
+  <!--
+    Sharing the keychain across app extensions (e.g. a Share Extension or
+    Notification Service Extension) requires a Keychain Access Group.
+    Without this, each target gets its own isolated keychain.
+
+    Replace "TEAMID" with your 10-character Apple Team ID.
+    The group "$(AppIdentifierPrefix)$(CFBundleIdentifier)" gives the main app
+    its own private keychain group — a safe default.
+  -->
+  <key>keychain-access-groups</key>
+  <array>
+    <!-- Default private group for this app only. -->
+    <string>$(AppIdentifierPrefix)$(CFBundleIdentifier)</string>
+    <!-- Add shared groups here if you add app extensions that need keychain access. -->
+    <!-- <string>$(AppIdentifierPrefix)com.example.matrimonyapp.shared</string> -->
+  </array>
+
+  <!-- ─── Associated Domains (Universal Links + Handoff) ───────────────────── -->
+  <!--
+    Required for:
+      - Universal Links: deep-linking from email / SMS invitation URLs.
+      - Sign in with Apple: Apple requires the domain to be associated.
+      - Shared Web Credentials: autofill of passwords saved in Safari.
+
+    Replace "matrimonyapp.com" with your actual domain.
+    Each domain must serve an apple-app-site-association (AASA) file at
+    https://<domain>/.well-known/apple-app-site-association
+  -->
+  <key>com.apple.developer.associated-domains</key>
+  <array>
+    <!-- Universal Links for invitation / reset-password deep-links. -->
+    <string>applinks:matrimonyapp.com</string>
+    <string>applinks:www.matrimonyapp.com</string>
+    <!-- Shared Web Credentials (autofill from Safari). -->
+    <string>webcredentials:matrimonyapp.com</string>
+  </array>
+
+  <!-- ─── Push Notifications ───────────────────────────────────────────────── -->
+  <!--
+    Required for receiving APNs (Apple Push Notification service) payloads.
+    Must be enabled in Signing & Capabilities in Xcode AND in the Developer Portal.
+    Firebase Messaging (FCM) routes through APNs on iOS.
+  -->
+  <key>aps-environment</key>
+  <!-- Use "development" for debug builds; "production" for App Store/TestFlight. -->
+  <string>development</string>
+
+  <!-- ─── Data Protection ───────────────────────────────────────────────────── -->
+  <!--
+    Forces all files written by this app to be encrypted with the device passcode
+    when the device is locked. This is the strongest protection class.
+    NSFileProtectionCompleteUntilFirstUserAuthentication is the default — this
+    sets the stricter NSFileProtectionComplete.
+  -->
+  <key>com.apple.developer.default-data-protection</key>
+  <string>NSFileProtectionComplete</string>
+
+</dict>
+</plist>

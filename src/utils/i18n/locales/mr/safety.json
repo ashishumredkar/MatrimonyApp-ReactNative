@@ -1,0 +1,37 @@
+{
+  "verification": {
+    "title": "Verify Your Profile", "subtitle": "Verified profiles get 3x more matches",
+    "photoVerification": "Photo Verification", "idVerification": "ID Verification",
+    "idVerificationDesc": "Upload a government-issued ID",
+    "pending": "Verification Pending", "pendingDesc": "We'll review within 24 hours",
+    "rejected": "Verification Failed", "rejectedDesc": "Please try again.",
+    "verifiedBadge": "Verified", "startVerification": "Start Verification",
+    "uploadId": "Upload ID", "takePhoto": "Take Selfie",
+    "idTypes": { "aadhaar": "Aadhaar Card", "pan": "PAN Card", "passport": "Passport", "drivingLicense": "Driving License", "voterId": "Voter ID" }
+  },
+  "report": {
+    "title": "Report {{name}}", "subtitle": "Help us keep MatrimonyApp safe",
+    "selectReason": "Select a reason",
+    "reasons": {
+      "fakeProfile": "Fake or Scam Profile", "inappropriateContent": "Inappropriate Content",
+      "harassment": "Harassment or Abuse", "spam": "Spam",
+      "minorInvolved": "Underage Person", "fraudulent": "Fraudulent Activity", "other": "Other"
+    },
+    "additionalDetails": "Additional Details (optional)",
+    "detailsPlaceholder": "Describe the issue…",
+    "submitReport": "Submit Report", "reportSubmitted": "Report Submitted",
+    "reportSuccess": "Thank you. We'll review this report within 24 hours.",
+    "blockAfterReport": "Block this person too", "reportAndBlock": "Report & Block"
+  },
+  "tips": {
+    "title": "Safety Tips", "subtitle": "Stay safe while finding your match",
+    "learnMore": "Learn More About Safety",
+    "tip1": "Never share your personal address or financial information.",
+    "tip2": "Meet in a public place for your first meeting.",
+    "tip3": "Tell a friend or family member about your plans.",
+    "tip4": "Trust your instincts — if something feels wrong, it probably is.",
+    "tip5": "Report suspicious profiles immediately.",
+    "tip6": "Video call before meeting in person.",
+    "tip7": "Do not send money to someone you've never met."
+  }
+}

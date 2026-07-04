@@ -1,0 +1,14 @@
+# ─── Fastlane Appfile ─────────────────────────────────────────────────────────
+# These values can be overridden per lane via ENV vars injected by CI.
+
+# The app_identifier is overridden per lane (dev / sqa / prod have different
+# bundle IDs), so this default only acts as a fallback.
+app_identifier(ENV["BUNDLE_ID"] || "com.matrimonyapp")
+
+apple_id(ENV["APPLE_ID"] || "")
+
+# App Store Connect team — numeric ID (find in App Store Connect → Users)
+itc_team_id(ENV["ITC_TEAM_ID"] || "")
+
+# Apple Developer Portal team — alphanumeric ID
+team_id(ENV["APPLE_TEAM_ID"] || "")

@@ -1,0 +1,55 @@
+{
+  "navigation": {
+    "tabDiscover": "Discover profiles", "tabInterests": "View interests",
+    "tabMatches": "View matches", "tabMessages": "Open messages",
+    "tabSettings": "Open settings", "backButton": "Go back",
+    "closeButton": "Close", "menuButton": "Open menu"
+  },
+  "discovery": {
+    "profileCard": "Profile card for {{name}}, {{age}} years old, from {{location}}",
+    "swipeRight": "Send interest to {{name}}", "swipeLeft": "Skip {{name}}",
+    "filterButton": "Open filters", "searchButton": "Search profiles"
+  },
+  "profile": {
+    "profilePhoto": "Profile photo of {{name}}",
+    "photoCarousel": "Photo {{current}} of {{total}} for {{name}}",
+    "verifiedBadge": "Verified profile", "premiumBadge": "Premium member",
+    "sendInterestButton": "Send interest to {{name}}",
+    "acceptInterestButton": "Accept interest from {{name}}",
+    "declineInterestButton": "Decline interest from {{name}}",
+    "shortlistButton": "Shortlist {{name}}",
+    "messageButton": "Message {{name}}",
+    "blockButton": "Block {{name}}", "reportButton": "Report {{name}}",
+    "compatibilityScore": "Compatibility score: {{score}} percent"
+  },
+  "messaging": {
+    "chatInput": "Type a message to {{name}}",
+    "sendButton": "Send message", "attachButton": "Attach photo",
+    "emojiButton": "Open emoji picker",
+    "messageRead": "Message read", "messageDelivered": "Message delivered",
+    "messageFailed": "Message failed to send",
+    "typingIndicator": "{{name}} is typing",
+    "onlineStatus": "{{name}} is online"
+  },
+  "forms": {
+    "required": "Required field", "optional": "Optional field",
+    "errorField": "{{field}} has an error: {{error}}",
+    "photoUpload": "Upload photo {{number}}",
+    "removePhoto": "Remove photo {{number}}",
+    "makeProfilePhoto": "Set as profile photo",
+    "slider": "{{label}}: {{min}} to {{max}}",
+    "stepProgress": "Step {{current}} of {{total}}"
+  },
+  "subscription": {
+    "planCard": "{{plan}} plan, {{price}} per month",
+    "currentPlan": "Current plan: {{plan}}",
+    "subscribeButton": "Subscribe to {{plan}}"
+  },
+  "settings": {
+    "languageRow": "Select {{language}} language",
+    "languageSelected": "{{language}} selected",
+    "toggleDarkMode": "Toggle dark mode",
+    "logoutButton": "Log out of account",
+    "deleteAccountButton": "Delete account"
+  }
+}

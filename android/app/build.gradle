@@ -1,0 +1,139 @@
+apply plugin: "com.android.application"
+apply plugin: "org.jetbrains.kotlin.android"
+apply plugin: "com.facebook.react"
+
+/**
+ * React Native configuration block.
+ * debuggableVariants must list every flavor+Debug combo so Metro skips
+ * bundling for those (the packager serves the bundle at runtime instead).
+ */
+react {
+    debuggableVariants = ["devDebug", "sqaDebug", "prodDebug"]
+    autolinkLibrariesWithApp()
+}
+
+// ─── Signing helpers ──────────────────────────────────────────────────────────
+// The release keystore is decoded from CI secrets and placed at this path.
+// For local release builds, create android/app/release.keystore manually.
+def releaseKeystorePath     = System.getenv("KEYSTORE_PATH")     ?: "release.keystore"
+def releaseStorePassword    = System.getenv("KEY_STORE_PASSWORD") ?: ""
+def releaseKeyAlias         = System.getenv("KEY_ALIAS")          ?: ""
+def releaseKeyPassword      = System.getenv("KEY_PASSWORD")       ?: ""
+
+def enableProguardInReleaseBuilds = true
+
+android {
+    ndkVersion      rootProject.ext.ndkVersion
+    buildToolsVersion rootProject.ext.buildToolsVersion
+    compileSdk      rootProject.ext.compileSdkVersion
+
+    namespace "com.matrimonyapp"
+
+    defaultConfig {
+        applicationId  "com.matrimonyapp"
+        minSdkVersion  rootProject.ext.minSdkVersion
+        targetSdkVersion rootProject.ext.targetSdkVersion
+        versionCode    1       // stamped by CI — see build.yml
+        versionName    "1.0"   // stamped by CI — see build.yml
+        // Include all relevant ABIs; CI strips them per-flavour if needed.
+        ndk { abiFilters "armeabi-v7a", "arm64-v8a" }
+        testBuildType System.getProperty('testBuildType', 'debug')
+        testInstrumentationRunner 'androidx.test.runner.AndroidJUnitRunner'
+    }
+
+    // ── Signing configs ───────────────────────────────────────────────────────
+    signingConfigs {
+        debug {
+            storeFile     file('debug.keystore')
+            storePassword 'android'
+            keyAlias      'androiddebugkey'
+            keyPassword   'android'
+        }
+        release {
+            storeFile     file(releaseKeystorePath)
+            storePassword releaseStorePassword
+            keyAlias      releaseKeyAlias
+            keyPassword   releaseKeyPassword
+        }
+    }
+
+    // ── Product flavours ──────────────────────────────────────────────────────
+    // Each environment gets its own applicationId suffix, app label, and
+    // a BuildConfig field so the app can read its own environment at runtime.
+    flavorDimensions "environment"
+    productFlavors {
+        dev {
+            dimension             "environment"
+            applicationIdSuffix   ".dev"
+            versionNameSuffix     "-dev"
+            buildConfigField      "String", "APP_ENV", "\"dev\""
+            resValue              "string", "app_name", "MatrimonyApp Dev"
+            manifestPlaceholders  = [appIcon: "@mipmap/ic_launcher_dev"]
+        }
+        sqa {
+            dimension             "environment"
+            applicationIdSuffix   ".sqa"
+            versionNameSuffix     "-sqa"
+            buildConfigField      "String", "APP_ENV", "\"sqa\""
+            resValue              "string", "app_name", "MatrimonyApp SQA"
+            manifestPlaceholders  = [appIcon: "@mipmap/ic_launcher_sqa"]
+        }
+        prod {
+            dimension             "environment"
+            // No suffix — this is the real App Store / Play Store bundle id.
+            buildConfigField      "String", "APP_ENV", "\"prod\""
+            resValue              "string", "app_name", "MatrimonyApp"
+            manifestPlaceholders  = [appIcon: "@mipmap/ic_launcher"]
+        }
+    }
+
+    // ── Build types ───────────────────────────────────────────────────────────
+    buildTypes {
+        debug {
+            signingConfig   signingConfigs.debug
+            minifyEnabled   false
+            // Disable Proguard for all debug builds.
+            proguardFiles   getDefaultProguardFile("proguard-android.txt"), "proguard-rules.pro"
+        }
+        release {
+            signingConfig   signingConfigs.release
+            minifyEnabled   enableProguardInReleaseBuilds
+            shrinkResources enableProguardInReleaseBuilds
+            proguardFiles   getDefaultProguardFile("proguard-android.txt"), "proguard-rules.pro"
+        }
+    }
+
+    // ── Packaging ─────────────────────────────────────────────────────────────
+    packagingOptions {
+        // Avoid duplicate META-INF entries from transitive deps.
+        exclude "META-INF/DEPENDENCIES"
+        exclude "META-INF/LICENSE"
+        exclude "META-INF/LICENSE.txt"
+        exclude "META-INF/NOTICE"
+        exclude "META-INF/NOTICE.txt"
+    }
+}
+
+configurations.all {
+    // Exclude the legacy Android Support Library — conflicts with AndroidX.
+    exclude group: 'com.android.support'
+}
+
+dependencies {
+    implementation("com.facebook.react:react-android")
+    implementation("androidx.biometric:biometric:1.1.0")
+
+    androidTestImplementation('com.wix:detox:+') { transitive = true }
+    androidTestImplementation 'androidx.test.ext:junit:1.2.1'
+    androidTestImplementation 'androidx.test:runner:1.6.2'
+    androidTestImplementation 'androidx.test:rules:1.6.2'
+    androidTestImplementation 'androidx.test.espresso:espresso-core:3.6.1'
+
+    if (hermesEnabled.toBoolean()) {
+        implementation("com.facebook.react:hermes-android")
+    } else {
+        implementation 'io.github.react-native-community:jsc-android:2026004.+'
+    }
+}
+
+apply from: file("../../node_modules/react-native-vector-icons/fonts.gradle")

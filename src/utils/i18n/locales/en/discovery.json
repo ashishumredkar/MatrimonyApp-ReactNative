@@ -1,0 +1,39 @@
+{
+  "feed": {
+    "title": "Discover", "subtitle": "Swipe to explore matches",
+    "noMoreCards": "You've seen all profiles for now.",
+    "checkBackLater": "Check back later for more matches.",
+    "refreshFeed": "Refresh", "swipeRight": "Interested",
+    "swipeLeft": "Skip", "sendInterest": "Send Interest",
+    "skip": "Skip", "viewProfile": "View Profile",
+    "newMatchBanner": "It's a Match! 🎉", "mutualMatch": "You both liked each other"
+  },
+  "filters": {
+    "title": "Filters", "subtitle": "Narrow your search",
+    "ageRange": "Age Range", "heightRange": "Height Range",
+    "religion": "Religion", "caste": "Caste", "education": "Education",
+    "profession": "Profession", "incomeRange": "Income Range",
+    "manglik": "Manglik", "motherTongue": "Mother Tongue",
+    "maritalStatus": "Marital Status", "diet": "Diet",
+    "location": "Location", "nearMe": "Near Me",
+    "nearMeRadius": "Within {{km}} km",
+    "onlyVerified": "Verified Profiles Only",
+    "onlyWithPhoto": "With Photos Only",
+    "activeRecently": "Active in last 30 days",
+    "applyFilters": "Apply Filters", "resetFilters": "Reset All",
+    "activeFilters_one": "{{count}} filter active", "activeFilters_other": "{{count}} filters active"
+  },
+  "card": {
+    "age": "{{age}} yrs", "heightCm": "{{height}} cm",
+    "location": "{{city}}, {{state}}",
+    "verifiedBadge": "Verified", "premiumBadge": "Premium", "newBadge": "New",
+    "photoBlurred": "Photo visible to Premium members",
+    "upgradeToView": "Upgrade to view", "compatibility": "{{score}}% match"
+  },
+  "search": {
+    "placeholder": "Search by name, city…",
+    "noResults": "No profiles found",
+    "recentSearches": "Recent Searches",
+    "clearHistory": "Clear History"
+  }
+}

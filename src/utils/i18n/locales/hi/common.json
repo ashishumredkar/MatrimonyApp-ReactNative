@@ -1,0 +1,77 @@
+{
+  "buttons": {
+    "save": "सहेजें", "cancel": "रद्द करें", "confirm": "पुष्टि करें",
+    "back": "वापस", "next": "आगे", "skip": "छोड़ें",
+    "retry": "पुनः प्रयास", "done": "हो गया", "continue": "जारी रखें",
+    "submit": "जमा करें", "edit": "संपादित करें", "delete": "हटाएं",
+    "share": "साझा करें", "report": "रिपोर्ट करें", "block": "ब्लॉक करें",
+    "unblock": "अनब्लॉक करें", "close": "बंद करें", "apply": "लागू करें",
+    "reset": "रीसेट करें", "clearAll": "सब साफ करें", "seeAll": "सब देखें",
+    "loadMore": "और लोड करें", "tryAgain": "पुनः प्रयास करें", "getStarted": "शुरू करें",
+    "learnMore": "और जानें", "notNow": "अभी नहीं", "ok": "ठीक है",
+    "yes": "हाँ", "no": "नहीं"
+  },
+  "errors": {
+    "generic": "कुछ गलत हो गया। कृपया पुनः प्रयास करें।",
+    "network": "इंटरनेट कनेक्शन नहीं है। कृपया अपना नेटवर्क जाँचें।",
+    "timeout": "अनुरोध का समय समाप्त हो गया। कृपया पुनः प्रयास करें।",
+    "serverError": "सर्वर त्रुटि। कृपया बाद में पुनः प्रयास करें।",
+    "unauthorized": "सत्र समाप्त हो गया। कृपया पुनः लॉगिन करें।",
+    "forbidden": "आपके पास इस कार्य की अनुमति नहीं है।",
+    "notFound": "सामग्री नहीं मिली।",
+    "tooManyRequests": "बहुत अधिक अनुरोध। कृपया कुछ देर प्रतीक्षा करें।",
+    "offlineTitle": "आप ऑफ़लाइन हैं",
+    "offlineMessage": "जारी रखने के लिए इंटरनेट से कनेक्ट करें।",
+    "backOnline": "आप वापस ऑनलाइन हैं!",
+    "crashTitle": "कुछ गड़बड़ हुई",
+    "crashMessage": "हमें सूचित कर दिया गया है।",
+    "reportIssue": "समस्या रिपोर्ट करें"
+  },
+  "loading": {
+    "generic": "लोड हो रहा है...", "profiles": "प्रोफाइल लोड हो रही है...",
+    "messages": "संदेश लोड हो रहे हैं...", "sending": "भेजा जा रहा है...",
+    "saving": "सहेजा जा रहा है...", "uploading": "अपलोड हो रहा है...", "processing": "प्रसंस्करण हो रहा है..."
+  },
+  "empty": {
+    "generic": "अभी यहाँ कुछ नहीं है।", "noResults": "कोई परिणाम नहीं मिला।",
+    "noProfiles": "आपके फ़िल्टर से कोई प्रोफाइल मेल नहीं खाती।",
+    "noMessages": "अभी कोई संदेश नहीं है।", "noNotifications": "कोई सूचना नहीं।",
+    "noInterests": "अभी कोई रुचि नहीं।", "noMatches": "अभी कोई मेल नहीं।",
+    "noPhotos": "अभी कोई फ़ोटो नहीं जोड़ी गई।"
+  },
+  "validation": {
+    "required": "यह फ़ील्ड आवश्यक है।",
+    "invalidEmail": "कृपया एक वैध ईमेल पता दर्ज करें।",
+    "invalidPhone": "कृपया एक वैध 10 अंकों का फोन नंबर दर्ज करें।",
+    "minLength": "कम से कम {{count}} अक्षर होने चाहिए।",
+    "maxLength": "अधिकतम {{count}} अक्षर होने चाहिए।",
+    "minAge": "आपकी आयु कम से कम {{age}} वर्ष होनी चाहिए।",
+    "maxAge": "अधिकतम आयु {{age}} वर्ष है।",
+    "invalidDate": "कृपया एक वैध तिथि दर्ज करें।",
+    "futureDateNotAllowed": "तिथि भविष्य में नहीं हो सकती।",
+    "invalidOtp": "अमान्य OTP। कृपया सही 6 अंकों का कोड दर्ज करें।",
+    "fileTooLarge": "फ़ाइल का आकार {{size}}MB से कम होना चाहिए।",
+    "selectAtLeastOne": "कृपया कम से कम एक विकल्प चुनें।"
+  },
+  "date": {
+    "today": "आज", "yesterday": "कल", "justNow": "अभी-अभी",
+    "minutesAgo_one": "{{count}} मिनट पहले", "minutesAgo_other": "{{count}} मिनट पहले",
+    "hoursAgo_one": "{{count}} घंटे पहले", "hoursAgo_other": "{{count}} घंटे पहले",
+    "daysAgo_one": "{{count}} दिन पहले", "daysAgo_other": "{{count}} दिन पहले",
+    "weeksAgo_one": "{{count}} सप्ताह पहले", "weeksAgo_other": "{{count}} सप्ताह पहले"
+  },
+  "labels": {
+    "age": "आयु", "height": "ऊंचाई", "religion": "धर्म", "caste": "जाति",
+    "education": "शिक्षा", "profession": "पेशा", "income": "आय",
+    "location": "स्थान", "motherTongue": "मातृभाषा", "maritalStatus": "वैवाहिक स्थिति",
+    "gender": "लिंग", "male": "पुरुष", "female": "महिला", "other": "अन्य",
+    "cm": "सेमी", "years": "वर्ष", "perAnnum": "प्रति वर्ष",
+    "optional": "वैकल्पिक", "verified": "सत्यापित", "premium": "प्रीमियम",
+    "new": "नया", "online": "ऑनलाइन", "offline": "ऑफलाइन"
+  },
+  "photos": { "count_one": "{{count}} फ़ोटो", "count_other": "{{count}} फ़ोटो" },
+  "profiles": {
+    "viewedToday_one": "आज {{count}} प्रोफाइल देखी",
+    "viewedToday_other": "आज {{count}} प्रोफाइल देखी गईं"
+  }
+}

@@ -1,0 +1,223 @@
+/**
+ * Demo profile data — uses randomuser.me portrait CDN for realistic photos.
+ * All data is fictional and for development/demo purposes only.
+ */
+import type { ProfileSummary, ProfileDetail } from '@api/profileApi';
+
+const W = (n: number) => `https://randomuser.me/api/portraits/women/${n}.jpg`;
+const M = (n: number) => `https://randomuser.me/api/portraits/men/${n}.jpg`;
+
+const photo = (id: string, url: string, order: number, isProfile = false) => ({
+  id, url, blurhash: 'LGF5]+Yk^6#M@-5c,1J5@[or[Q6.', isProfile, order,
+});
+
+// ─── 10 Discovery-feed profiles (women, 22-29) ───────────────────────────────
+
+export const DEMO_PROFILES: ProfileSummary[] = [
+  {
+    id: 'prof_001', userId: 'user_001',
+    firstName: 'Priya', lastName: 'Sharma',
+    ageYears: 24, gender: 'female', heightCm: 162, maritalStatus: 'Never Married',
+    religion: 'Hindu', caste: 'Brahmin', motherTongue: 'Hindi',
+    occupation: 'Software Engineer', annualIncome: '8-10 LPA',
+    city: 'Pune', state: 'Maharashtra',
+    profilePhotoUrl: W(1), isVerified: true, isPremium: false,
+    completenessPercent: 90, lastActiveAt: '2 hours ago',
+    compatibilityScore: 87, interestStatus: 'none',
+  },
+  {
+    id: 'prof_002', userId: 'user_002',
+    firstName: 'Anjali', lastName: 'Desai',
+    ageYears: 26, gender: 'female', heightCm: 158, maritalStatus: 'Never Married',
+    religion: 'Hindu', caste: 'Maratha', motherTongue: 'Marathi',
+    occupation: 'Doctor (MBBS)', annualIncome: '12-15 LPA',
+    city: 'Mumbai', state: 'Maharashtra',
+    profilePhotoUrl: W(2), isVerified: true, isPremium: true,
+    completenessPercent: 95, lastActiveAt: 'Today',
+    compatibilityScore: 92, interestStatus: 'none',
+  },
+  {
+    id: 'prof_003', userId: 'user_003',
+    firstName: 'Kavitha', lastName: 'Nair',
+    ageYears: 25, gender: 'female', heightCm: 160, maritalStatus: 'Never Married',
+    religion: 'Hindu', caste: 'Nair', motherTongue: 'Malayalam',
+    occupation: 'School Teacher', annualIncome: '4-6 LPA',
+    city: 'Bangalore', state: 'Karnataka',
+    profilePhotoUrl: W(3), isVerified: false, isPremium: false,
+    completenessPercent: 82, lastActiveAt: 'Yesterday',
+    compatibilityScore: 78, interestStatus: 'none',
+  },
+  {
+    id: 'prof_004', userId: 'user_004',
+    firstName: 'Deepika', lastName: 'Singh',
+    ageYears: 27, gender: 'female', heightCm: 165, maritalStatus: 'Never Married',
+    religion: 'Hindu', caste: 'Rajput', motherTongue: 'Hindi',
+    occupation: 'Chartered Accountant', annualIncome: '10-12 LPA',
+    city: 'Delhi', state: 'Delhi',
+    profilePhotoUrl: W(4), isVerified: true, isPremium: true,
+    completenessPercent: 98, lastActiveAt: '30 minutes ago',
+    compatibilityScore: 85, interestStatus: 'none',
+  },
+  {
+    id: 'prof_005', userId: 'user_005',
+    firstName: 'Meera', lastName: 'Joshi',
+    ageYears: 23, gender: 'female', heightCm: 155, maritalStatus: 'Never Married',
+    religion: 'Hindu', caste: 'Brahmin', motherTongue: 'Marathi',
+    occupation: 'MBA Student', annualIncome: 'Not Employed',
+    city: 'Nashik', state: 'Maharashtra',
+    profilePhotoUrl: W(5), isVerified: false, isPremium: false,
+    completenessPercent: 70, lastActiveAt: '3 days ago',
+    compatibilityScore: 74, interestStatus: 'none',
+  },
+  {
+    id: 'prof_006', userId: 'user_006',
+    firstName: 'Sunita', lastName: 'Patel',
+    ageYears: 28, gender: 'female', heightCm: 157, maritalStatus: 'Never Married',
+    religion: 'Hindu', caste: 'Patel', motherTongue: 'Gujarati',
+    occupation: 'Registered Nurse', annualIncome: '5-7 LPA',
+    city: 'Ahmedabad', state: 'Gujarat',
+    profilePhotoUrl: W(6), isVerified: true, isPremium: false,
+    completenessPercent: 88, lastActiveAt: 'Today',
+    compatibilityScore: 80, interestStatus: 'none',
+  },
+  {
+    id: 'prof_007', userId: 'user_007',
+    firstName: 'Riya', lastName: 'Gupta',
+    ageYears: 25, gender: 'female', heightCm: 163, maritalStatus: 'Never Married',
+    religion: 'Hindu', caste: 'Vaishya', motherTongue: 'Hindi',
+    occupation: 'Fashion Designer', annualIncome: '6-8 LPA',
+    city: 'Mumbai', state: 'Maharashtra',
+    profilePhotoUrl: W(7), isVerified: false, isPremium: true,
+    completenessPercent: 86, lastActiveAt: '5 hours ago',
+    compatibilityScore: 76, interestStatus: 'none',
+  },
+  {
+    id: 'prof_008', userId: 'user_008',
+    firstName: 'Neha', lastName: 'Sharma',
+    ageYears: 24, gender: 'female', heightCm: 161, maritalStatus: 'Never Married',
+    religion: 'Hindu', caste: 'Brahmin', motherTongue: 'Telugu',
+    occupation: 'Software Engineer', annualIncome: '9-11 LPA',
+    city: 'Hyderabad', state: 'Telangana',
+    profilePhotoUrl: W(8), isVerified: true, isPremium: false,
+    completenessPercent: 91, lastActiveAt: '1 hour ago',
+    compatibilityScore: 89, interestStatus: 'none',
+  },
+  {
+    id: 'prof_009', userId: 'user_009',
+    firstName: 'Divya', lastName: 'Menon',
+    ageYears: 26, gender: 'female', heightCm: 164, maritalStatus: 'Never Married',
+    religion: 'Hindu', caste: 'Nair', motherTongue: 'Malayalam',
+    occupation: 'IAS Officer', annualIncome: '15+ LPA',
+    city: 'Thiruvananthapuram', state: 'Kerala',
+    profilePhotoUrl: W(9), isVerified: true, isPremium: true,
+    completenessPercent: 97, lastActiveAt: 'Today',
+    compatibilityScore: 83, interestStatus: 'none',
+  },
+  {
+    id: 'prof_010', userId: 'user_010',
+    firstName: 'Pooja', lastName: 'Rao',
+    ageYears: 25, gender: 'female', heightCm: 159, maritalStatus: 'Never Married',
+    religion: 'Hindu', caste: 'Iyengar', motherTongue: 'Kannada',
+    occupation: 'Dentist', annualIncome: '10-12 LPA',
+    city: 'Bangalore', state: 'Karnataka',
+    profilePhotoUrl: W(10), isVerified: true, isPremium: false,
+    completenessPercent: 94, lastActiveAt: 'Yesterday',
+    compatibilityScore: 81, interestStatus: 'none',
+  },
+];
+
+// ─── Detailed profiles (for ProfileDetailScreen) ─────────────────────────────
+
+export const DEMO_PROFILE_DETAILS: Record<string, ProfileDetail> = {
+  prof_001: {
+    ...DEMO_PROFILES[0]!,
+    aboutMe: 'I am a software engineer at a leading tech startup in Pune. I love hiking, reading, and cooking traditional recipes on weekends. Looking for a life partner who shares my values of family, growth, and mutual respect.',
+    weightKg: 55, highestQualification: 'B.Tech (Computer Science)',
+    employmentStatus: 'Employed - Private Sector',
+    manglikStatus: 'no', diet: 'Vegetarian', smoking: 'No', drinking: 'No',
+    hobbies: ['Hiking', 'Reading', 'Cooking', 'Yoga', 'Travel'],
+    languagesKnown: ['Hindi', 'English', 'Marathi'],
+    fatherOccupation: 'Government Employee', motherOccupation: 'Homemaker',
+    siblings: 1, familyType: 'Nuclear', familyValues: 'Moderate',
+    rashi: 'Mesh (Aries)', nakshatra: 'Ashwini',
+    collegeName: 'Pune University', companyName: 'TechSolutions Pvt Ltd',
+    verificationStatus: 'verified', createdAt: '2024-01-15T10:00:00Z', updatedAt: '2026-05-20T10:00:00Z',
+    photos: [
+      photo('ph_001_1', W(1), 1, true),
+      photo('ph_001_2', 'https://picsum.photos/seed/priya2/400/500', 2),
+      photo('ph_001_3', 'https://picsum.photos/seed/priya3/400/500', 3),
+    ],
+    partnerPreferences: { ageMin: 25, ageMax: 32, heightMin: 168, religions: ['Hindu'], castes: [], educations: ['B.Tech', 'M.Tech', 'MBA'], professions: ['Engineer', 'Doctor', 'CA'], maritalStatuses: ['Never Married'], openToAllReligions: false, openToAllCastes: true },
+  },
+  prof_002: {
+    ...DEMO_PROFILES[1]!,
+    aboutMe: 'I completed my MBBS from Grant Medical College, Mumbai and am currently doing my MD in Gynaecology. My family is very important to me. I enjoy classical music, travelling, and experimenting with healthy recipes. Looking for a well-educated, caring partner.',
+    weightKg: 52, highestQualification: 'MBBS, MD (Gynaecology)',
+    employmentStatus: 'Doctor - Private Hospital',
+    manglikStatus: 'no', diet: 'Vegetarian', smoking: 'No', drinking: 'Occasionally',
+    hobbies: ['Classical Music', 'Travel', 'Reading Medical Journals', 'Swimming'],
+    languagesKnown: ['Marathi', 'Hindi', 'English', 'Gujarati'],
+    fatherOccupation: 'Businessman', motherOccupation: 'Doctor',
+    siblings: 0, familyType: 'Nuclear', familyValues: 'Traditional',
+    rashi: 'Mithun (Gemini)', nakshatra: 'Punarvasu',
+    collegeName: 'Grant Medical College', companyName: 'Lilavati Hospital',
+    verificationStatus: 'verified', createdAt: '2024-02-10T10:00:00Z', updatedAt: '2026-05-25T10:00:00Z',
+    photos: [
+      photo('ph_002_1', W(2), 1, true),
+      photo('ph_002_2', 'https://picsum.photos/seed/anjali2/400/500', 2),
+      photo('ph_002_3', 'https://picsum.photos/seed/anjali3/400/500', 3),
+      photo('ph_002_4', 'https://picsum.photos/seed/anjali4/400/500', 4),
+    ],
+    partnerPreferences: { ageMin: 26, ageMax: 34, religions: ['Hindu'], castes: [], educations: ['MBBS', 'MD', 'MS', 'B.Tech', 'MBA'], professions: ['Doctor', 'Engineer', 'Businessman'], maritalStatuses: ['Never Married'], openToAllReligions: false, openToAllCastes: true },
+  },
+  prof_003: {
+    ...DEMO_PROFILES[2]!,
+    aboutMe: 'I teach Maths at a CBSE school in Bangalore. Life is simple for me — good food, quality time with family, and meaningful work. I love Carnatic music and Bharatanatyam. Seeking a grounded, family-oriented partner.',
+    weightKg: 54, highestQualification: 'M.Sc (Mathematics)',
+    employmentStatus: 'Teacher - Private School',
+    manglikStatus: 'no', diet: 'Vegetarian', smoking: 'No', drinking: 'No',
+    hobbies: ['Carnatic Music', 'Bharatanatyam', 'Cooking', 'Gardening'],
+    languagesKnown: ['Malayalam', 'Kannada', 'Tamil', 'Hindi', 'English'],
+    fatherOccupation: 'Retired Bank Officer', motherOccupation: 'Homemaker',
+    siblings: 2, familyType: 'Joint', familyValues: 'Traditional',
+    rashi: 'Kanya (Virgo)', nakshatra: 'Uttara Phalguni',
+    collegeName: 'Christ University', companyName: 'Delhi Public School',
+    verificationStatus: 'unverified', createdAt: '2024-03-05T10:00:00Z', updatedAt: '2026-05-10T10:00:00Z',
+    photos: [
+      photo('ph_003_1', W(3), 1, true),
+      photo('ph_003_2', 'https://picsum.photos/seed/kavitha2/400/500', 2),
+    ],
+    partnerPreferences: { ageMin: 26, ageMax: 33, religions: ['Hindu'], castes: ['Nair', 'Ezhava', 'Kshatriya'], educations: [], professions: [], maritalStatuses: ['Never Married'], openToAllReligions: false, openToAllCastes: false },
+  },
+};
+
+// ─── My (logged-in demo user) profile ────────────────────────────────────────
+
+export const DEMO_MY_PROFILE: ProfileDetail = {
+  id: 'prof_me', userId: 'demo_user_001',
+  firstName: 'Ashish', lastName: 'Kumar',
+  ageYears: 29, gender: 'male', heightCm: 175, maritalStatus: 'Never Married',
+  religion: 'Hindu', caste: 'Brahmin', motherTongue: 'Hindi',
+  occupation: 'Senior Software Engineer', annualIncome: '15-20 LPA',
+  city: 'Pune', state: 'Maharashtra',
+  profilePhotoUrl: M(10), isVerified: true, isPremium: true,
+  completenessPercent: 88, lastActiveAt: 'Now',
+  compatibilityScore: undefined, interestStatus: 'none',
+  aboutMe: 'Senior Software Engineer at a product company in Pune. I enjoy long drives, chess, cooking, and watching cricket. Family values are very important to me. Looking for a partner who is independent, warm and shares similar values.',
+  weightKg: 72, highestQualification: 'M.Tech (Computer Science)',
+  employmentStatus: 'Employed - Private Sector',
+  manglikStatus: 'no', diet: 'Non-Vegetarian', smoking: 'No', drinking: 'Occasionally',
+  hobbies: ['Chess', 'Cooking', 'Long Drives', 'Cricket', 'Reading'],
+  languagesKnown: ['Hindi', 'English', 'Marathi'],
+  fatherOccupation: 'Retired IAS Officer', motherOccupation: 'School Principal',
+  siblings: 1, familyType: 'Nuclear', familyValues: 'Moderate',
+  rashi: 'Vrishabh (Taurus)', nakshatra: 'Rohini',
+  collegeName: 'IIT Bombay', companyName: 'Infosys Ltd',
+  verificationStatus: 'verified', createdAt: '2024-01-01T10:00:00Z', updatedAt: '2026-05-29T10:00:00Z',
+  photos: [
+    photo('ph_me_1', M(10), 1, true),
+    photo('ph_me_2', M(20), 2),
+    photo('ph_me_3', M(30), 3),
+  ],
+  partnerPreferences: { ageMin: 23, ageMax: 28, heightMin: 155, religions: ['Hindu'], castes: [], educations: [], professions: [], maritalStatuses: ['Never Married'], openToAllReligions: false, openToAllCastes: true },
+};

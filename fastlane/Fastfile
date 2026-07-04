@@ -1,0 +1,229 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# Fastfile — MatrimonyApp
+#
+# iOS lanes  (CI: bundle exec fastlane ios <lane>)
+#   ios dev   → AdHoc build → Firebase App Distribution
+#   ios sqa   → AdHoc build → Firebase App Distribution
+#   ios prod  → AppStore build → TestFlight
+#
+# Android lanes  (CI: bundle exec fastlane android <lane>)
+#   android dev   → assemble APK  → Firebase App Distribution
+#   android sqa   → assemble APK  → Firebase App Distribution
+#   android prod  → bundle  AAB   → Play Store internal track
+#
+# CI ENV vars: VERSION_NAME, VERSION_CODE, DISTRIBUTE, BUILD_ENV
+# ─────────────────────────────────────────────────────────────────────────────
+
+default_platform(:ios)
+
+XCODEPROJ = "ios/MatrimonyApp.xcodeproj"
+WORKSPACE = "ios/MatrimonyApp.xcworkspace"
+SCHEME    = "MatrimonyApp"
+
+def asc_api_key
+  app_store_connect_api_key(
+    key_id:       ENV.fetch("ASC_API_KEY_ID", ""),
+    issuer_id:    ENV.fetch("ASC_API_KEY_ISSUER_ID", ""),
+    key_filepath: File.expand_path(
+      "~/.appstoreconnect/private_keys/AuthKey_#{ENV.fetch('ASC_API_KEY_ID', '')}.p8"
+    ),
+    in_house: false
+  )
+end
+
+def firebase_distribute_ios(app_id, ipa_path)
+  return if ENV["DISTRIBUTE"] != "true"
+  firebase_app_distribution(
+    app:                           app_id,
+    ipa_path:                      ipa_path,
+    service_credentials_json_data: ENV.fetch("FIREBASE_SERVICE_ACCOUNT_JSON", ""),
+    release_notes:                 release_notes_text,
+    groups:                        "qa-testers"
+  )
+end
+
+def release_notes_text
+  "#{ENV.fetch('VERSION_NAME', '?')} (#{ENV.fetch('VERSION_CODE', '?')}) · " \
+  "#{ENV.fetch('BUILD_ENV', '?')} · #{`git log -1 --format='%s'`.strip}"
+end
+
+platform :ios do
+  def sync_certs(type:, bundle_id:)
+    update_app_identifier(
+      xcodeproj:      XCODEPROJ,
+      plist_path:     "MatrimonyApp/Info.plist",
+      app_identifier: bundle_id
+    )
+    match(
+      type:                      type,
+      app_identifier:            bundle_id,
+      git_url:                   ENV.fetch("MATCH_GIT_URL", ""),
+      git_basic_authorization:   ENV.fetch("MATCH_GIT_BASIC_AUTHORIZATION", ""),
+      password:                  ENV.fetch("MATCH_PASSWORD", ""),
+      api_key:                   asc_api_key,
+      readonly:                  is_ci
+    )
+  end
+
+  def stamp_version
+    increment_version_number(
+      version_number: ENV.fetch("VERSION_NAME", "1.0.0"),
+      xcodeproj:      XCODEPROJ
+    )
+    increment_build_number(
+      build_number: ENV.fetch("VERSION_CODE", Time.now.to_i.to_s),
+      xcodeproj:    XCODEPROJ
+    )
+  end
+
+  def build_app_env(config:, export_method:, bundle_id:)
+    build_app(
+      workspace:        WORKSPACE,
+      scheme:           SCHEME,
+      configuration:    config,
+      export_method:    export_method,
+      output_directory: "ios/build",
+      output_name:      "MatrimonyApp-#{ENV.fetch('BUILD_ENV', 'dev')}-#{ENV.fetch('VERSION_NAME', '1.0')}-#{ENV.fetch('VERSION_CODE', '0')}.ipa",
+      clean:            true,
+      export_options: {
+        provisioningProfiles: {
+          bundle_id => lane_context[SharedValues::MATCH_PROVISIONING_PROFILE_MAPPING]&.[](bundle_id) || ""
+        }
+      }
+    )
+  end
+
+  desc "DEV — AdHoc build → Firebase App Distribution"
+  lane :dev do
+    bundle_id = "com.matrimonyapp.dev"
+    sync_certs(type: "adhoc", bundle_id: bundle_id)
+    stamp_version
+    build_app_env(config: "Debug", export_method: "ad-hoc", bundle_id: bundle_id)
+    firebase_distribute_ios(
+      ENV.fetch("FIREBASE_IOS_APP_ID", ""),
+      lane_context[SharedValues::IPA_OUTPUT_PATH]
+    )
+    upload_symbols_to_sentry if ENV["SENTRY_AUTH_TOKEN"]
+  end
+
+  desc "SQA — AdHoc build → Firebase App Distribution"
+  lane :sqa do
+    bundle_id = "com.matrimonyapp.sqa"
+    sync_certs(type: "adhoc", bundle_id: bundle_id)
+    stamp_version
+    build_app_env(config: "Release", export_method: "ad-hoc", bundle_id: bundle_id)
+    firebase_distribute_ios(
+      ENV.fetch("FIREBASE_IOS_APP_ID", ""),
+      lane_context[SharedValues::IPA_OUTPUT_PATH]
+    )
+    upload_symbols_to_sentry if ENV["SENTRY_AUTH_TOKEN"]
+  end
+
+  desc "PROD — AppStore build → TestFlight"
+  lane :prod do
+    bundle_id = "com.matrimonyapp"
+    sync_certs(type: "appstore", bundle_id: bundle_id)
+    stamp_version
+    build_app_env(config: "Release", export_method: "app-store", bundle_id: bundle_id)
+    if ENV["DISTRIBUTE"] == "true"
+      upload_to_testflight(
+        api_key:                           asc_api_key,
+        skip_waiting_for_build_processing: true,
+        changelog:                         release_notes_text
+      )
+    end
+    upload_symbols_to_sentry if ENV["SENTRY_AUTH_TOKEN"]
+  end
+
+  desc "Run iOS unit tests"
+  lane :test do
+    run_tests(
+      project:    XCODEPROJ,
+      scheme:     SCHEME,
+      device:     "iPhone 16 Pro",
+      output_dir: "test-results/ios"
+    )
+  end
+end
+
+platform :android do
+  def firebase_distribute_android(app_id, apk_path)
+    return if ENV["DISTRIBUTE"] != "true"
+    firebase_app_distribution(
+      app:                           app_id,
+      apk_path:                      apk_path,
+      service_credentials_json_data: ENV.fetch("FIREBASE_SERVICE_ACCOUNT_JSON", ""),
+      release_notes:                 release_notes_text,
+      groups:                        "qa-testers"
+    )
+  end
+
+  def android_gradle_props
+    {
+      "versionCode"        => ENV.fetch("VERSION_CODE", "1").to_i,
+      "versionName"        => ENV.fetch("VERSION_NAME", "1.0.0"),
+      "KEYSTORE_PATH"      => ENV.fetch("KEYSTORE_PATH", "release.keystore"),
+      "KEY_STORE_PASSWORD" => ENV.fetch("KEY_STORE_PASSWORD", ""),
+      "KEY_ALIAS"          => ENV.fetch("KEY_ALIAS", ""),
+      "KEY_PASSWORD"       => ENV.fetch("KEY_PASSWORD", "")
+    }
+  end
+
+  desc "DEV — assembleDevRelease APK → Firebase App Distribution"
+  lane :dev do
+    gradle(
+      task:        "assemble",
+      flavor:      "Dev",
+      build_type:  "Release",
+      project_dir: "android/",
+      properties:  android_gradle_props
+    )
+    firebase_distribute_android(
+      ENV.fetch("FIREBASE_ANDROID_APP_ID", ""),
+      lane_context[SharedValues::GRADLE_APK_OUTPUT_PATH]
+    )
+  end
+
+  desc "SQA — assembleSqaRelease APK → Firebase App Distribution"
+  lane :sqa do
+    gradle(
+      task:        "assemble",
+      flavor:      "Sqa",
+      build_type:  "Release",
+      project_dir: "android/",
+      properties:  android_gradle_props
+    )
+    firebase_distribute_android(
+      ENV.fetch("FIREBASE_ANDROID_APP_ID", ""),
+      lane_context[SharedValues::GRADLE_APK_OUTPUT_PATH]
+    )
+  end
+
+  desc "PROD — bundleProdRelease AAB → Play Store internal track"
+  lane :prod do
+    gradle(
+      task:        "bundle",
+      flavor:      "Prod",
+      build_type:  "Release",
+      project_dir: "android/",
+      properties:  android_gradle_props
+    )
+    if ENV["DISTRIBUTE"] == "true"
+      upload_to_play_store(
+        track:                   "internal",
+        aab:                     lane_context[SharedValues::GRADLE_AAB_OUTPUT_PATH],
+        package_name:            "com.matrimonyapp",
+        json_key_data:           ENV.fetch("PLAY_STORE_SERVICE_ACCOUNT_JSON", ""),
+        release_status:          "draft",
+        version_name:            ENV.fetch("VERSION_NAME", "1.0.0"),
+        skip_upload_screenshots: true,
+        skip_upload_images:      true
+      )
+    end
+  end
+
+  desc "Build debug APK for local testing"
+  lane :debug_build do
+    gradle(task: "assemble", flavor: "Dev", build_type: "Debug", project_dir: "android/")
+  end
+end

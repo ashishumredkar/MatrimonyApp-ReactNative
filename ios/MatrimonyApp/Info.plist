@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CADisableMinimumFrameDurationOnPhone</key>
+	<true/>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>en</string>
+	<key>CFBundleDisplayName</key>
+	<string>MatrimonyApp</string>
+	<key>CFBundleExecutable</key>
+	<string>$(EXECUTABLE_NAME)</string>
+	<key>CFBundleIdentifier</key>
+	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>$(PRODUCT_NAME)</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>$(MARKETING_VERSION)</string>
+	<key>CFBundleSignature</key>
+	<string>????</string>
+	<key>CFBundleVersion</key>
+	<string>$(CURRENT_PROJECT_VERSION)</string>
+	<key>LSRequiresIPhoneOS</key>
+	<true/>
+
+	<!-- ─── App Transport Security ─────────────────────────────────────────── -->
+	<!-- NSAllowsArbitraryLoads MUST remain false in production builds.         -->
+	<!-- NSAllowsLocalNetworking is restricted to the Metro dev-server only.    -->
+	<key>NSAppTransportSecurity</key>
+	<dict>
+		<key>NSAllowsArbitraryLoads</key>
+		<false/>
+		<!-- Allow plain-HTTP only to localhost for Metro bundler in DEBUG builds. -->
+		<key>NSAllowsLocalNetworking</key>
+		<true/>
+		<!-- All production API traffic must use HTTPS (enforced by NSAllowsArbitraryLoads=false). -->
+	</dict>
+
+	<!-- ─── Privacy usage descriptions ───────────────────────────────────────── -->
+	<!-- iOS rejects apps with empty usage-description strings.                   -->
+	<!-- All descriptions must accurately reflect what the app actually does.     -->
+
+	<!-- Camera — used to capture profile & verification photos. -->
+	<key>NSCameraUsageDescription</key>
+	<string>We need camera access to let you take a profile photo and upload verification images.</string>
+
+	<!-- Photo Library — read access to pick profile/gallery photos. -->
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>We need access to your photo library so you can choose profile and gallery photos.</string>
+
+	<!-- Photo Library write — save received photos to Camera Roll. -->
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>We need permission to save photos shared in chat to your photo library.</string>
+
+	<!-- Location — used to surface nearby matches within your search radius. -->
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>We use your location to show you compatible matches nearby. Location is never shared with other users without your consent.</string>
+
+	<!-- Face ID — used for fast, secure re-authentication on lock/resume. -->
+	<key>NSFaceIDUsageDescription</key>
+	<string>Use Face ID to quickly and securely unlock the app without re-entering your PIN.</string>
+
+	<!-- Microphone — required if voice/video calling is enabled in future. -->
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Microphone access is needed for voice and video calls with your matches.</string>
+
+	<!-- Contacts — read-only, only to help you avoid accidentally connecting with known contacts. -->
+	<key>NSContactsUsageDescription</key>
+	<string>With your permission we can check your contacts so you can choose to hide your profile from people you know.</string>
+
+	<!-- User Notifications — push alerts for new matches, messages, and interests. -->
+	<key>NSUserNotificationsUsageDescription</key>
+	<string>Enable notifications so you never miss a new match, message, or interest request.</string>
+
+	<!-- ─── React Native new architecture ──────────────────────────────────── -->
+	<key>RCTNewArchEnabled</key>
+	<true/>
+
+	<!-- ─── UI configuration ───────────────────────────────────────────────── -->
+	<key>UILaunchStoryboardName</key>
+	<string>LaunchScreen</string>
+	<key>UIRequiredDeviceCapabilities</key>
+	<array>
+		<string>arm64</string>
+	</array>
+
+	<!-- Portrait-only on iPhone (matrimony photos look better full-screen). -->
+	<key>UISupportedInterfaceOrientations</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+	</array>
+	<!-- iPad supports all orientations. -->
+	<key>UISupportedInterfaceOrientations~ipad</key>
+	<array>
+		<string>UIInterfaceOrientationLandscapeLeft</string>
+		<string>UIInterfaceOrientationLandscapeRight</string>
+		<string>UIInterfaceOrientationPortrait</string>
+		<string>UIInterfaceOrientationPortraitUpsideDown</string>
+	</array>
+
+	<key>UIViewControllerBasedStatusBarAppearance</key>
+	<false/>
+
+	<!-- ─── Background modes ───────────────────────────────────────────────── -->
+	<!-- Restricted to the minimum needed; each entry is justified below.       -->
+	<key>UIBackgroundModes</key>
+	<array>
+		<!-- Remote push notifications (Firebase Messaging). -->
+		<string>remote-notification</string>
+	</array>
+</dict>
+</plist>

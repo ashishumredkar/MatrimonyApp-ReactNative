@@ -1,0 +1,39 @@
+{
+  "detail": {
+    "sendInterest": "Send Interest", "acceptInterest": "Accept", "declineInterest": "Decline",
+    "shortlist": "Shortlist", "removeShortlist": "Remove Shortlist", "message": "Message",
+    "viewPhotos": "View Photos",
+    "photoCount_one": "{{count}} Photo", "photoCount_other": "{{count}} Photos",
+    "about": "About", "basicInfo": "Basic Details",
+    "religiousSocial": "Religion & Community", "education": "Education & Profession",
+    "family": "Family Details", "lifestyle": "Lifestyle & Interests",
+    "partnerPreferences": "Partner Preferences", "horoscope": "Horoscope",
+    "lastActive": "Last active {{time}} ago", "activeToday": "Active today",
+    "memberSince": "Member since {{date}}", "profileId": "Profile ID: {{id}}"
+  },
+  "compatibility": {
+    "title": "Compatibility Score", "score": "{{score}}%",
+    "highMatch": "Great Match!", "mediumMatch": "Good Match", "lowMatch": "Some Differences",
+    "matchFactors": "Match Factors"
+  },
+  "horoscope": {
+    "title": "Horoscope Details", "rashi": "Rashi", "nakshatra": "Nakshatra",
+    "gotra": "Gotra", "manglik": "Manglik", "birthTime": "Birth Time",
+    "birthPlace": "Birth Place", "notProvided": "Not Provided"
+  },
+  "actions": {
+    "interestSent": "Interest Sent", "interestAccepted": "Interest Accepted",
+    "interestDeclined": "Interest Declined",
+    "blockUser": "Block {{name}}", "reportUser": "Report {{name}}",
+    "unmatch": "Unmatch",
+    "blockConfirmTitle": "Block {{name}}?",
+    "blockConfirmMessage": "They won't be able to see your profile or contact you.",
+    "unmatchConfirmTitle": "Unmatch {{name}}?",
+    "unmatchConfirmMessage": "This will delete your conversation and matches permanently."
+  },
+  "completeness": {
+    "title": "Profile Completeness", "percent": "{{percent}}% complete",
+    "addPhotos": "Add more photos", "addBio": "Add about me",
+    "completeProfile": "Complete your profile to get more responses"
+  }
+}

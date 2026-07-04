@@ -1,0 +1,8 @@
+{
+  "name": "MatrimonyApp",
+  "displayName": "MatrimonyApp",
+  "version": "1.0.0",
+  "buildNumber": "1",
+  "bundleId": "com.matrimonyapp",
+  "packageName": "com.matrimonyapp"
+}

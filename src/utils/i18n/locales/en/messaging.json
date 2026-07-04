@@ -1,0 +1,37 @@
+{
+  "chat": {
+    "inputPlaceholder": "Type a message…", "send": "Send",
+    "attachPhoto": "Attach Photo", "emoji": "Emoji",
+    "typingIndicator": "{{name}} is typing…",
+    "online": "Online", "offline": "Offline", "connecting": "Connecting…", "lastSeen": "Last seen {{time}}",
+    "readAt": "Read {{time}}", "delivered": "Delivered", "sent": "Sent",
+    "failed": "Failed to send", "retryMessage": "Retry",
+    "deleteMessage": "Delete", "copyMessage": "Copy",
+    "replyTo": "Reply", "reactTo": "React",
+    "messageDeleted": "This message was deleted",
+    "youDeleted": "You deleted this message",
+    "photoMessage": "📷 Photo",
+    "blocked": "You've blocked this person",
+    "unblockToMessage": "Unblock to send messages",
+    "matchRequired": "You need to match first to send messages",
+    "premiumRequired": "Upgrade to Premium to message anyone",
+    "encryptedNotice": "Messages are end-to-end encrypted"
+  },
+  "list": {
+    "title": "Messages", "empty": "No conversations yet",
+    "emptySubtitle": "Match with someone to start chatting",
+    "searchPlaceholder": "Search conversations…",
+    "unread_one": "{{count}} unread", "unread_other": "{{count}} unread"
+  },
+  "actions": {
+    "muteNotifications": "Mute Notifications",
+    "unmuteNotifications": "Unmute",
+    "archiveConversation": "Archive",
+    "deleteConversation": "Delete Conversation",
+    "reportConversation": "Report",
+    "blockAndReport": "Block & Report",
+    "unmatch": "Unmatch",
+    "deleteConfirm": "Delete this conversation? This cannot be undone.",
+    "unmatchConfirm": "Unmatch {{name}}? Your conversation will be deleted."
+  }
+}
